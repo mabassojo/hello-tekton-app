@@ -1,0 +1,28 @@
+# Validates the app on main (and pull requests to main).
+# The broken-test and broken-dockerfile branches are intentionally broken and are not validated here.
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm run lint
+      - run: npm test
+      - name: Build the container image
+        run: docker build --build-arg COMMIT=${GITHUB_SHA::7} -t hello-tekton-app:ci .
+      - name: Smoke-test the container
+        run: |
+          docker run -d --rm -p 8080:8080 --name app hello-tekton-app:ci
+          for i in $(seq 1 20); do curl -fsS http://localhost:8080/ && break; sleep 1; done | tee out.txt
+          grep -q "Hello, Tekton" out.txt
+          docker stop app
