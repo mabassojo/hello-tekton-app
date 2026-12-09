@@ -3,7 +3,7 @@ FROM node:22-alpine
 ARG COMMIT=unknown
 ENV COMMIT=$COMMIT
 WORKDIR /app
-COPY package.json index.js server.js ./
+COPY package.json index.js server.js config.json ./
 USER node
 EXPOSE 8080
 CMD ["node", "server.js"]
