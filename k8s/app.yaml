@@ -1,4 +1,4 @@
-# Deployment + Service for hello-tekton-app. The pipeline sets the real image and commit at deploy time.
+# Deployment + Service for hello-tekton-app. The pipeline replaces the image line with the image it just built.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: app
-          image: localhost:30500/hello-tekton-app:placeholder
+          image: docker.io/YOUR_DOCKERHUB_USER/hello-tekton-app:latest   # replaced by the pipeline with the image it built
           ports:
             - containerPort: 8080
           readinessProbe:
