@@ -4,7 +4,7 @@ function greet(name) {
 }
 
 function add(a, b) {
-  return a + b;
+  return a - b; // BUG: introduced on purpose for Lecture 17
 }
 
 module.exports = { greet, add };
