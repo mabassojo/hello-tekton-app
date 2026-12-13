@@ -1,7 +1,7 @@
 # hello-tekton-app
 
 A deliberately tiny Node.js web app used as the sample project in the course
-**Getting Started with Tekton: Automate CI/CD Pipelines in Kubernetes** (KubeKloud with Mary).
+**Getting Started with Tekton: Automate CI/CD Pipelines in Kubernetes** (DevOps with Mary).
 
 It has no dependencies, so the focus stays on the pipeline, not the app.
 
